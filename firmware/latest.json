@@ -1,11 +1,11 @@
 {
   "product": "CFY MultiKey",
   "fw_version": 1,
-  "build_number": 190,
+  "build_number": 191,
   "released": "2026-11-29",
-  "file": "mkey-v1-b190.bin",
+  "file": "mkey-v1-b191.bin",
   "bytes": 196608,
-  "sha256": "90a1bfe0d2cd297b18cc1c25bf66b93bb3a5aa19e6cb3977029f3a4dc8d2aef4",
+  "sha256": "58f11d88dd49a8060c39a9cb823ea06f3e5e13ce1d08dc576dd3a2371ab3bdd4",
   "board_profiles": [
     4,
     9,
@@ -14,6 +14,7 @@
   ],
   "requires": "CFY HID bootloader 0B05:0220 and the WCH BLE ROMx library at 0x40000",
   "notes": [
+    "3x3 board: keys now match their positions in the configurator (physical key 1 used to show as key 4, key 2 as key 8, and so on). Your bindings stay where the configurator shows them.",
     "Tap / Hold: give a key one action for a short press and other actions for holding it 0.5, 1, 2 or 3 seconds. The key's light flashes as each hold time is reached; let go after the flash you want.",
     "Press Simultaneously: run one action when 2 to 4 keys are pressed together.",
     "Switch layout: a key, a hold or a combination can change the layout. The configurator follows the keyboard, and picking a layer on the page switches the keyboard to it.",
