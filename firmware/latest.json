@@ -1,11 +1,11 @@
 {
   "product": "CFY MultiKey",
   "fw_version": 1,
-  "build_number": 186,
+  "build_number": 190,
   "released": "2026-11-29",
-  "file": "mkey-v1-b186.bin",
+  "file": "mkey-v1-b190.bin",
   "bytes": 196608,
-  "sha256": "a04dd02686b9c5fa537b33dfb7b63f295b85da2f87fe0c79e815008ab380a04b",
+  "sha256": "90a1bfe0d2cd297b18cc1c25bf66b93bb3a5aa19e6cb3977029f3a4dc8d2aef4",
   "board_profiles": [
     4,
     9,
@@ -14,9 +14,11 @@
   ],
   "requires": "CFY HID bootloader 0B05:0220 and the WCH BLE ROMx library at 0x40000",
   "notes": [
-    "Battery: Bluetooth hosts now see the real battery level (it was always 20%). The 1x4 board measures its cell; the other boards report full until the battery runs low.",
-    "Keys and MODE switch: the configurator shows keys as you press them, and desktop apps can read the same events over USB.",
-    "Bluetooth: keys work again after a paired computer or phone reconnects, for example after the keyboard restarts.",
-    "Bluetooth: iPhone now reconnects automatically. If your iPhone was paired before firmware build 182, choose Forget This Device in its Bluetooth settings and pair again."
+    "Tap / Hold: give a key one action for a short press and other actions for holding it 0.5, 1, 2 or 3 seconds. The key's light flashes as each hold time is reached; let go after the flash you want.",
+    "Press Simultaneously: run one action when 2 to 4 keys are pressed together.",
+    "Switch layout: a key, a hold or a combination can change the layout. The configurator follows the keyboard, and picking a layer on the page switches the keyboard to it.",
+    "Fix: saving settings twice without reconnecting could bring back the older settings after a restart.",
+    "Battery level over Bluetooth is measured (it was always 20%), and the configurator shows keys as you press them.",
+    "Bluetooth: keys work again after a paired computer or phone reconnects. If your iPhone was paired before firmware build 182, choose Forget This Device in its Bluetooth settings and pair again."
   ]
 }
