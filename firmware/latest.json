@@ -1,0 +1,20 @@
+{
+  "product": "CFY MultiKey",
+  "fw_version": 1,
+  "build_number": 182,
+  "released": "2026-11-28",
+  "file": "mkey-v1-b182.bin",
+  "bytes": 196608,
+  "sha256": "d715d663464a392f70be6d92af9cadfb9f19c56e5f9e093505cceb888ece2d49",
+  "board_profiles": [
+    4,
+    9,
+    16,
+    17
+  ],
+  "requires": "CFY HID bootloader 0B05:0220 and the WCH BLE ROMx library at 0x40000",
+  "notes": [
+    "Bluetooth: keys work again after a paired computer or phone reconnects, for example after the keyboard restarts.",
+    "Bluetooth: iPhone now reconnects automatically. If your iPhone was paired before this update, choose Forget This Device in its Bluetooth settings and pair again."
+  ]
+}
