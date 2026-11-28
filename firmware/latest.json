@@ -1,11 +1,11 @@
 {
   "product": "CFY MultiKey",
   "fw_version": 1,
-  "build_number": 182,
-  "released": "2026-11-28",
-  "file": "mkey-v1-b182.bin",
+  "build_number": 186,
+  "released": "2026-11-29",
+  "file": "mkey-v1-b186.bin",
   "bytes": 196608,
-  "sha256": "d715d663464a392f70be6d92af9cadfb9f19c56e5f9e093505cceb888ece2d49",
+  "sha256": "a04dd02686b9c5fa537b33dfb7b63f295b85da2f87fe0c79e815008ab380a04b",
   "board_profiles": [
     4,
     9,
@@ -14,7 +14,9 @@
   ],
   "requires": "CFY HID bootloader 0B05:0220 and the WCH BLE ROMx library at 0x40000",
   "notes": [
+    "Battery: Bluetooth hosts now see the real battery level (it was always 20%). The 1x4 board measures its cell; the other boards report full until the battery runs low.",
+    "Keys and MODE switch: the configurator shows keys as you press them, and desktop apps can read the same events over USB.",
     "Bluetooth: keys work again after a paired computer or phone reconnects, for example after the keyboard restarts.",
-    "Bluetooth: iPhone now reconnects automatically. If your iPhone was paired before this update, choose Forget This Device in its Bluetooth settings and pair again."
+    "Bluetooth: iPhone now reconnects automatically. If your iPhone was paired before firmware build 182, choose Forget This Device in its Bluetooth settings and pair again."
   ]
 }
