@@ -1,11 +1,11 @@
 {
   "product": "CFY MultiKey",
   "fw_version": 1,
-  "build_number": 191,
+  "build_number": 192,
   "released": "2026-11-29",
-  "file": "mkey-v1-b191.bin",
+  "file": "mkey-v1-b192.bin",
   "bytes": 196608,
-  "sha256": "58f11d88dd49a8060c39a9cb823ea06f3e5e13ce1d08dc576dd3a2371ab3bdd4",
+  "sha256": "2efabbdd60a3a3c3382e56006ddac86d46b15166b1e803cda15a62a5a85295c0",
   "board_profiles": [
     4,
     9,
@@ -14,12 +14,11 @@
   ],
   "requires": "CFY HID bootloader 0B05:0220 and the WCH BLE ROMx library at 0x40000",
   "notes": [
-    "3x3 board: keys now match their positions in the configurator (physical key 1 used to show as key 4, key 2 as key 8, and so on). Your bindings stay where the configurator shows them.",
-    "Tap / Hold: give a key one action for a short press and other actions for holding it 0.5, 1, 2 or 3 seconds. The key's light flashes as each hold time is reached; let go after the flash you want.",
-    "Press Simultaneously: run one action when 2 to 4 keys are pressed together.",
-    "Switch layout: a key, a hold or a combination can change the layout. The configurator follows the keyboard, and picking a layer on the page switches the keyboard to it.",
-    "Fix: saving settings twice without reconnecting could bring back the older settings after a restart.",
-    "Battery level over Bluetooth is measured (it was always 20%), and the configurator shows keys as you press them.",
-    "Bluetooth: keys work again after a paired computer or phone reconnects. If your iPhone was paired before firmware build 182, choose Forget This Device in its Bluetooth settings and pair again."
+    "Bluetooth: keys held at the same time all reach the computer or phone (letters, digits, arrows, Enter, Esc, F1-F24, keypad); before, at most six did. International and language keys are sent over USB only.",
+    "After updating, remove the keyboard in the Bluetooth settings of every computer and phone it was paired with (Forget This Device on iPhone) and pair it again. Until then, keys typed over Bluetooth can come out wrong.",
+    "Bluetooth: the battery level keeps updating while the keyboard stays connected.",
+    "Updating from this page no longer fails on the first try when the USB connection drops data (seen behind some docks): lost steps are sent again automatically.",
+    "From build 191: 3x3 keys match their positions in the configurator.",
+    "From build 190: Tap / Hold, Press Simultaneously and layout switching."
   ]
 }
