@@ -1,11 +1,11 @@
 {
   "product": "CFY MultiKey",
   "fw_version": 1,
-  "build_number": 192,
-  "released": "2026-11-29",
-  "file": "mkey-v1-b192.bin",
+  "build_number": 193,
+  "released": "2026-11-30",
+  "file": "mkey-v1-b193.bin",
   "bytes": 196608,
-  "sha256": "2efabbdd60a3a3c3382e56006ddac86d46b15166b1e803cda15a62a5a85295c0",
+  "sha256": "b4a44dcd278c254dfe7646e7cb74f1d29d63d55bdda8e64ab36651b19bb8b2f0",
   "board_profiles": [
     4,
     9,
@@ -14,11 +14,9 @@
   ],
   "requires": "CFY HID bootloader 0B05:0220 and the WCH BLE ROMx library at 0x40000",
   "notes": [
-    "Bluetooth: keys held at the same time all reach the computer or phone (letters, digits, arrows, Enter, Esc, F1-F24, keypad); before, at most six did. International and language keys are sent over USB only.",
-    "After updating, remove the keyboard in the Bluetooth settings of every computer and phone it was paired with (Forget This Device on iPhone) and pair it again. Until then, keys typed over Bluetooth can come out wrong.",
-    "Bluetooth: the battery level keeps updating while the keyboard stays connected.",
-    "Updating from this page no longer fails on the first try when the USB connection drops data (seen behind some docks): lost steps are sent again automatically.",
-    "From build 191: 3x3 keys match their positions in the configurator.",
-    "From build 190: Tap / Hold, Press Simultaneously and layout switching."
+    "Configure over Bluetooth: Chrome or Edge on a computer, or Chrome on Android, can now read and change the keyboard's settings over Bluetooth. The page first asks you to press four keys on the keyboard. Firmware updates still need USB.",
+    "Key lights show the layout's effect on USB and on battery alike. On the 4x4 and the numeric keypad the MODE switch turns them off (Low) or lets them show (High); on the 4x4 the switch had no effect before this update.",
+    "On battery, the key lights turn off below 30 % and stay off until the keyboard is connected to a computer or charging. The 4x4 and the numeric keypad now measure their battery, so the Bluetooth battery level is real.",
+    "Auto sleep: the shortest choice is now 1 minute (it was 5 minutes)."
   ]
 }
