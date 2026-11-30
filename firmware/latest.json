@@ -1,11 +1,11 @@
 {
   "product": "CFY MultiKey",
   "fw_version": 1,
-  "build_number": 193,
+  "build_number": 194,
   "released": "2026-11-30",
-  "file": "mkey-v1-b193.bin",
+  "file": "mkey-v1-b194.bin",
   "bytes": 196608,
-  "sha256": "b4a44dcd278c254dfe7646e7cb74f1d29d63d55bdda8e64ab36651b19bb8b2f0",
+  "sha256": "28e36601a867a857df3a0c889de4adaa4c65cb86a9aabceaa8c912d6c3b70069",
   "board_profiles": [
     4,
     9,
@@ -14,9 +14,10 @@
   ],
   "requires": "CFY HID bootloader 0B05:0220 and the WCH BLE ROMx library at 0x40000",
   "notes": [
-    "Configure over Bluetooth: Chrome or Edge on a computer, or Chrome on Android, can now read and change the keyboard's settings over Bluetooth. The page first asks you to press four keys on the keyboard. Firmware updates still need USB.",
-    "Key lights show the layout's effect on USB and on battery alike. On the 4x4 and the numeric keypad the MODE switch turns them off (Low) or lets them show (High); on the 4x4 the switch had no effect before this update.",
-    "On battery, the key lights turn off below 30 % and stay off until the keyboard is connected to a computer or charging. The 4x4 and the numeric keypad now measure their battery, so the Bluetooth battery level is real.",
-    "Auto sleep: the shortest choice is now 1 minute (it was 5 minutes)."
+    "Bluetooth after unplugging USB: keys now reach Bluetooth as soon as the cable is removed. Before, after unplugging, keys could go nowhere until the keyboard was restarted, and auto sleep and the battery check did not start.",
+    "Waking from sleep is reliable: the keyboard restarts in about a second, on the layout it was using, and reconnects quickly. Before, it could stop responding after waking (no keys, no Bluetooth) until USB was plugged in. The key that wakes it is not typed.",
+    "1x4 and 3x3: the status light no longer lights white while the keyboard sleeps.",
+    "4x4 and numeric keypad: the key lights are powered by USB only, so they stay dark on battery whatever the settings; the MODE switch acts on USB. (The notes of build 193 said otherwise.)",
+    "Windows shows the Bluetooth keyboard with a keyboard icon after pairing it again."
   ]
 }

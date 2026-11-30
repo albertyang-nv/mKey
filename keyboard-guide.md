@@ -6,8 +6,8 @@
 |---|---|---|---|
 | 1×4 | 4 | One RGB status light | |
 | 3×3 | 9 | One RGB status light | |
-| 4×4 | 16 | A light under every key, and a Bluetooth light | MODE switch: key lights on / off |
-| Numeric keypad | 17 | A light under every key, and a Bluetooth light | MODE switch: key lights on / off |
+| 4×4 | 16 | A light under every key (on USB only), and a Bluetooth light | MODE switch: key lights on / off |
+| Numeric keypad | 17 | A light under every key (on USB only), and a Bluetooth light | MODE switch: key lights on / off |
 
 All models run the same firmware.  **Advanced Mode → Hardware profile** tells it which board it is on.
 
@@ -29,9 +29,11 @@ What every key can do (set it up in this configurator):
   computer or in Chrome on Android (firmware build 193 or later).  Over Bluetooth the keyboard asks you to
   press four keys on it before the page may read or change anything.  Firmware updates need USB.
 - **Auto sleep**: on battery, after 1 minute without a key press (or 10 or 30 minutes, or Never: Advanced
-  Mode → Auto sleep) the keyboard turns its lights and Bluetooth off.  Press any key to wake it; Bluetooth
-  reconnects to the computer or phone it was using.  It does not sleep while it is on USB.  Before firmware
-  build 193 the shortest choice was 5 minutes.
+  Mode → Auto sleep) the keyboard turns its lights and Bluetooth off.  Press any key to wake it: it restarts
+  in about a second, on the layout it was using, and Bluetooth reconnects to the computer or phone it was
+  using.  The key that woke it is not typed.  It does not sleep while it is on USB.  Before firmware build 193
+  the shortest choice was 5 minutes; before build 194 a keyboard could stop responding after waking (no keys,
+  no Bluetooth) until USB was plugged in, and after unplugging USB its keys did not reach Bluetooth.
 
 ## Lights
 
@@ -51,7 +53,8 @@ The 1×4 and 3×3 have no Bluetooth light: see the connection in the computer's 
 
 - **Lighting effects**: static, breathing, color cycle, strobe, random, reactive (lights up when a key is
   pressed) and key zones, set per layout on the **Lighting** page.  On the 1×4 and 3×3 the effect plays on
-  the status light.  The effect plays the same on USB and on battery.
+  the status light.  On the 1×4 and 3×3 the effect plays the same on USB and on battery.  The key lights of
+  the 4×4 and numeric keypad are powered by USB only: on battery they stay dark whatever the settings.
 - **Tap / hold**: while you hold a tap/hold key, its light flashes each time a hold time is reached.
 - **Bluetooth configuration**: when the configurator asks for keys over Bluetooth, each correct key flashes.
 - **Startup**: the colors in the next section.
@@ -61,13 +64,12 @@ The 1×4 and 3×3 have no Bluetooth light: see the connection in the computer's 
 
 | Situation | Key lights |
 |---|---|
-| MODE switch at **High** (4×4, numeric keypad) | On: the layout's lighting effect |
+| MODE switch at **High** (4×4, numeric keypad, on USB) | On: the layout's lighting effect |
 | MODE switch at **Low** | Off |
-| On battery and the battery is below 30 % | Off until the keyboard is on external power again |
+| 4×4 or numeric keypad on battery | Off: these key lights are powered by USB only |
+| 1×4 or 3×3 on battery, battery below 30 % | Off until the keyboard is on external power again |
 
-“On battery” means no computer is connected by USB and no charger is charging the keyboard.  The 4×4 and
-numeric keypad cannot see a wall charger: after the cut their lights come back when the keyboard is
-connected to a computer or switched off and on.
+“On battery” means no computer is connected by USB and no charger is charging the keyboard.
 While the key lights are off, the tap / hold and Bluetooth-configuration flashes are off too.  The startup
 colors and the Bluetooth light are not affected.
 
