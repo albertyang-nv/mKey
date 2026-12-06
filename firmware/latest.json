@@ -1,11 +1,11 @@
 {
   "product": "CFY MultiKey",
   "fw_version": 1,
-  "build_number": 194,
-  "released": "2026-11-30",
-  "file": "mkey-v1-b194.bin",
+  "build_number": 195,
+  "released": "2026-12-06",
+  "file": "mkey-v1-b195.bin",
   "bytes": 196608,
-  "sha256": "28e36601a867a857df3a0c889de4adaa4c65cb86a9aabceaa8c912d6c3b70069",
+  "sha256": "c36353ab6417289f20493fc96d782d60e454e0ebb42eff126d1d4d4bc77b870a",
   "board_profiles": [
     4,
     9,
@@ -14,10 +14,9 @@
   ],
   "requires": "CFY HID bootloader 0B05:0220 and the WCH BLE ROMx library at 0x40000",
   "notes": [
-    "Bluetooth after unplugging USB: keys now reach Bluetooth as soon as the cable is removed. Before, after unplugging, keys could go nowhere until the keyboard was restarted, and auto sleep and the battery check did not start.",
-    "Waking from sleep is reliable: the keyboard restarts in about a second, on the layout it was using, and reconnects quickly. Before, it could stop responding after waking (no keys, no Bluetooth) until USB was plugged in. The key that wakes it is not typed.",
-    "1x4 and 3x3: the status light no longer lights white while the keyboard sleeps.",
-    "4x4 and numeric keypad: the key lights are powered by USB only, so they stay dark on battery whatever the settings; the MODE switch acts on USB. (The notes of build 193 said otherwise.)",
-    "Windows shows the Bluetooth keyboard with a keyboard icon after pairing it again."
+    "Keys can now send media keys (volume, play/pause, next track, brightness, open apps, browser keys), mouse actions (left / right / middle / back / forward button, pointer movement in 8 directions at three speeds, scroll wheel) and system actions (power down, sleep, wake up). Choose them in the new Media and Mouse tabs, in Tap / Hold and in Press Simultaneously.",
+    "Held keys keep acting: volume keeps changing, a mouse button stays down for dragging, the pointer keeps moving and the wheel keeps turning.",
+    "Basic also offers the Menu key, non-US keys, the Japanese and Korean input keys (USB only; Bluetooth does not send them) and modifier keys on their own.",
+    "Works over USB and Bluetooth without pairing again."
   ]
 }
