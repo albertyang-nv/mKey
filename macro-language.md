@@ -55,6 +55,9 @@ tap enter
 | `key <modifiers> <key code>` | Raw keyboard report (numbers): `key 1 6` = `hold ctrl+c`; `key 0 0` = `keyup` |
 | `end` | Stop here |
 
+Firmware build 197 and later also have variables, random numbers and conditions, and build 198 and later
+can light the keys; see **Variables, random and conditions** and **Key lights** below.
+
 ## Combinations
 
 A combination is modifiers joined with `+`, then one key: `ctrl+c`, `ctrl+shift+esc`, `win+shift+s`,
@@ -145,11 +148,142 @@ Accented letters, emoji and other scripts cannot be typed by a macro.  In quoted
 `\n` line break, `\t` tab, `\"` quote, `\\` backslash.  Use quotes when the text starts or ends with a space
 or contains `#` after a space.
 
+## Variables, random and conditions
+
+These commands need keyboard firmware **build 197 or later**; the page will not save or test them on older
+firmware.  There are four variables, `a`, `b`, `c` and `n`.  Each holds a whole number 0..65535 and is 0
+whenever the macro starts.
+
+| Command | What it does |
+|---|---|
+| `random <var> <min> <max>` | Puts a random whole number from min to max (both included) in the variable: `random n 2 5` |
+| `set <var> <value>` | Sets the variable: `set n 0` |
+| `add <var> <amount>` | Adds to the variable; a negative amount subtracts (-32768..32767): `add n -1` |
+| `repeat <var> {` ... `}` | Runs the lines inside as many times as the variable holds (0 = not at all) |
+| `if <var> <compare> <number> {` ... `}` | Runs the lines inside only when the comparison is true |
+| `} else {` | Inside an `if`: the lines after it run when the comparison is false |
+| `wait <var>` | Waits as many milliseconds as the variable holds |
+| `wait random <min> <max>` | Waits a random time from min to max milliseconds |
+| `tap random <key> <key> ...` | Presses one of 2 to 20 keys, combinations or media keys, picked at random: `tap random f1 f2 f3` |
+| `type <var>` | Types the variable's value as digits: 42 types `4` then `2` |
+| `text random <kind> <count>` | Types 1..255 random characters of a kind (below): `text random digits 6` |
+
+Comparisons: `==` equal, `!=` not equal, `<` less, `>` greater, `<=` less or equal, `>=` greater or
+equal.  The right-hand side is a number: `if n >= 3 {`.
+
+Kinds for `text random`: `digits` 0-9, `lower` a-z, `upper` A-Z, `letters` a-z and A-Z, `alnum`
+letters and digits, `ascii` every printable character from `!` to `~` (no space).
+
+`repeat <var>` can be nested up to 3 deep; `if` and number repeats can be nested freely.  Each
+`random` is a new number every time the macro runs.
+
+Press a key 2 to 5 times, a different number each time:
+
+```
+random n 2 5
+repeat n {
+  tap down
+  wait 50
+}
+```
+
+Do one thing in about a third of the runs, another thing otherwise:
+
+```
+random n 1 3
+if n == 1 {
+  text yes
+} else {
+  text no
+}
+```
+
+Press F1, F2 or F3 at random, after a short random pause:
+
+```
+wait random 100 300
+tap random f1 f2 f3
+```
+
+Type a random six-digit code, then a counter from 1 to 5, one per line:
+
+```
+text random digits 6
+tap enter
+set n 1
+repeat 5 {
+  type n
+  tap enter
+  add n 1
+}
+```
+
+## Key lights
+
+These commands need keyboard firmware **build 198 or later**.  They light the keys while the macro runs;
+when it ends the lights go back to the layout's own effect.
+
+| Command | What it does |
+|---|---|
+| `light <target> <colour>` | Lights the target: `light all red`, `light key #00ff80`, `light 5 blue` |
+| `light each random` | Gives every key its own random colour |
+| `light off` | Turns every key light off (`light 5 off` turns one off) |
+| `blink <target> <colour> <times> <ms>` | Blinks: on for ms, off for ms, that many times (1..255); the next line waits until it is done |
+| `light keep <ms>` | After the macro ends, keeps its lights this many milliseconds before the layout's effect returns |
+| `light restore` | Gives the lights back to the layout's effect at once |
+
+Targets: `all` every key, `key` the key that started the macro (every key when run with **Test macro**), a key
+number `1` to `17`, or `each` (only with `random`).
+
+Colours: `red`, `green`, `blue`, `white`, `yellow`, `cyan`, `magenta`, `orange`, `purple`, `off`, `#RRGGBB`
+(for example `#ff8000`), or `random` for a bright random colour, new each time the line runs.
+
+The first light command of a macro starts from all keys dark, so `light key red` lights only that key.
+Brightness is capped (about 63 %) to keep the USB current safe.  Keyboards with one status light (4 and
+9 keys) show every light command on it.  When the key lights are off (MODE switch at Low, or the battery
+under 30 % without power) the light commands do nothing; the rest of the macro still runs.
+
+Flash the pressed key green, then type:
+
+```
+light key green
+wait 150
+text Done!
+```
+
+Blink every key red three times as a warning:
+
+```
+blink all red 3 200
+```
+
+A random colour that stays one second after the macro:
+
+```
+light each random
+light keep 1000
+```
+
+Show the result of a random draw in colour:
+
+```
+random n 1 2
+if n == 1 {
+  light all green
+  text yes
+} else {
+  light all red
+  text no
+}
+wait 500
+```
+
 ## Limits
 
-- A macro runs at most **512 instructions**.  Each typed character uses 3, `tap` and `click` use 3, every
-  other command uses 1, and a `repeat` counts its lines times the repeats.  About 170 characters of text
-  fit in one macro.  The page refuses longer macros.
+- A macro holds at most **512 instructions**.  Each typed character uses 3, `tap` and `click` use 3, every
+  other command uses 1, and a number `repeat` counts its lines times the repeats.  About 170 characters of
+  text fit in one macro.  The page refuses longer macros.  `repeat <var>` is stored once, so it can run
+  its lines many more times; a run stops after 20,000 instructions.
 - All macros and lighting effects share 32,256 bytes of keyboard memory (an instruction is 2 to 6 bytes).
 - **Test macro** runs it from the keyboard's memory without saving; tests are limited to 256 bytes.
 - While a macro runs the keyboard does not read its other keys.  Long `wait`s keep it busy.
@@ -249,6 +383,19 @@ tap mute
 | hold media code ... | `media <code>` (`media 0` lets go) |
 | wait ... ms | `wait` |
 | repeat ... times | `repeat N { }` |
+| repeat [variable] times | `repeat <var> { }` |
+| if ... / if ... else | `if <var> <compare> <number> { } else { }` |
+| wait a random ... to ... ms | `wait random` |
+| wait [variable] ms | `wait <var>` |
+| set ... to a random number from ... to ... | `random` |
+| set ... to ... / change ... by ... | `set` / `add` |
+| press one of ... at random | `tap random` |
+| type the value of ... | `type` |
+| type ... random ... | `text random` |
+| light ... ... | `light` |
+| blink ... ... ... times, ... ms | `blink` |
+| keep the lights ... ms after the macro | `light keep` |
+| give the lights back to the layout | `light restore` |
 | release everything | `release` |
 | note | `# ...` |
 | press key code ... modifiers ... | `tap` with a numeric key |
@@ -257,7 +404,8 @@ tap mute
 | put the computer to sleep | `system sleep` |
 
 Macros read back from the keyboard show the steps it stores: typed text, taps and clicks are recognised;
-repeats come back unrolled and notes are missing unless this browser saved that macro.
+number repeats come back unrolled (variable repeats, `if` and the random commands come back as written)
+and notes are missing unless this browser saved that macro.
 
 ## For AI assistants
 
@@ -265,11 +413,13 @@ When asked to write a macro:
 
 1. Answer with the script only, in one code block.
 2. Use only the commands, key names and characters in this guide.
-3. Stay under 512 instructions; use `repeat` for repeated steps.
+3. Stay under 512 instructions; use `repeat` for repeated steps.  Use variables, `random` and `if` only
+   when asked for randomness or a condition (they need firmware build 197+), and `light` / `blink` only when
+   asked for key lights (build 198+).
 4. Add `wait` after anything that opens a window or a menu (300-1000 ms).
 5. Release whatever you `hold` (`keyup`, or `mouse 0 0 0 0` for buttons).
 6. If the request needs something this language cannot do (other keyboard layouts, accented letters,
-   reading the screen, conditions), say so instead of guessing.
+   reading the screen, conditions on anything but the variables), say so instead of guessing.
 
 ## Stored form (reference)
 
@@ -284,6 +434,22 @@ The keyboard stores records of `[opcode, length, payload]`:
 | 4 | milliseconds, 16-bit little-endian | wait |
 | 5 | none | release everything |
 | 6 | 0x82 | system sleep |
+| 7 | register, value (16-bit) | set (build 197+) |
+| 8 | register, min, max (16-bit each) | random number from min to max |
+| 9 | register, amount (16-bit, wraps) | add |
+| 10 | register, compare, value, target (16-bit each) | jump to the byte offset target if the compare holds (0 `==`, 1 `!=`, 2 `<`, 3 `>`, 4 `<=`, 5 `>=`) |
+| 11 | target (16-bit) | jump |
+| 12 | register | wait as many milliseconds as the register holds |
+| 13 | register | type the register in decimal |
+| 14 | kind, count | type random characters (0 digits, 1 lower, 2 upper, 3 letters, 4 alnum, 5 ascii) |
+| 15 | destination, source | copy a register |
+| 16 | target, kind, red, green, blue | light (build 198+); target 255 all, 254 the macro's key, else key 0..16; kind 0 the RGB, 1 random, 2 random per key |
+| 17 | target, kind, red, green, blue, times, ms (16-bit) | blink |
+| 18 | ms (16-bit) | keep the lights after the macro |
+| 19 | none | give the lights back |
+
+Registers 0 to 3 are `a`, `b`, `c`, `n`; 4 to 6 count `repeat <var>` loops and 7 holds the number for
+`wait random` and `tap random`.
 
 `text` becomes, per character, key down / wait 12 / key up; `tap` key down / wait 40 / key up; `click`
-button down / wait 20 / button up; `repeat` is written out in full.
+button down / wait 20 / button up; a number `repeat` is written out in full.
